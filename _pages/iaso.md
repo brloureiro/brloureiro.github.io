@@ -55,6 +55,6 @@ The material in this course takes inspiration from the following excellent resso
 | Nov 04     | No class |  |
 | Nov 11     | Holiday (Armistice) | |
 | Nov 18     | Bias-Variance decomposition (continued) | [Slides](/assets/iaso/lecture8.pdf) |
-| Nov 25     |  | |
+| Nov 25     | Ridge regression | [Slides](/assets/iaso/lecture9.pdf) <br> [TD](/assets/iaso/td6.pdf) |
 | Dec 02     |  | |
 | Dec 09     |  | |
