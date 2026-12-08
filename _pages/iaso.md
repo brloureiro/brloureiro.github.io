@@ -56,6 +56,6 @@ The material in this course takes inspiration from the following excellent resso
 | Nov 11     | Holiday (Armistice) | |
 | Nov 18     | Bias-Variance decomposition (continued) | [Slides](/assets/iaso/lecture8.pdf) |
 | Nov 25     | Ridge regression | [Slides](/assets/iaso/lecture9.pdf) <br> [TD](/assets/iaso/td6.pdf) |
-| Dec 02     | BSS | [Slides](/assets/iaso/lecture10.pdf) | 
-| Dec 08     |  | |
+| Dec 02     | Best Subset Selection | [Slides](/assets/iaso/lecture10.pdf) | 
+| Dec 08     | LASSO | [Slides](/assets/iaso/lecture11.pdf) |
 | Dec 09     |  | |
