@@ -9,7 +9,6 @@ nav_order: 5
 
 ### Current
 
-- [Leonardo Defilippis](https://scholar.google.com/citations?user=-df-QMIAAAAJ) (PhD, 2023-).
 - [Arie Wortsman](https://scholar.google.com/citations?user=O3qupqEAAAAJ&hl=en) (PhD, 2024-).
 - [Clément Loup-Forest](https://www.linkedin.com/in/cl%C3%A9ment-loup-forest-734925256/) (PhD, 2025-).
 - [Luigi Fogliani](https://scholar.google.com/citations?user=dKTyHqEAAAAJ&hl=fr) (PhD, 2025-), co-supervised with Marylou Gabrié.
@@ -29,6 +28,7 @@ We had the pleasure to host in the group:
 - [Gibbs Nwemadji](https://datascience.sissa.it/person/236/arsene-gibbs-nwemadji-tiako), Mar-May 2025, PhD at SISSA.
 
 ### Past
+- [Leonardo Defilippis](https://scholar.google.com/citations?user=-df-QMIAAAAJ) (PhD, 2023-2026).
 - [Francesco Insulla](https://scholar.google.com/citations?user=YrgrSwoAAAAJ&hl=en) (Summer intern, 2026), from Stanford University. Now PhD at Stanford.
 - [Janis Aiad](https://janisaiad.github.io/) (M2 intern, 2026), from M2 MVA. now PhD at Caltech. 
 - Théo Goix (M1 intern, 2026), from DIENS.
@@ -38,8 +38,8 @@ We had the pleasure to host in the group:
 - [Roman Soletskyi](https://www.linkedin.com/in/romansoletskyi/?originalSubdomain=fr) (M2, 2024), co-supervised with Marylou Gabrié. Now at Mistral AI.
 - [Simone Maria Giancola](https://simonegiancola09.github.io/) (MSc, 2023), from Bocconi. Now PhD student at Orsay.
 - [Noemi Cuppone](https://kclpure.kcl.ac.uk/portal/en/persons/noemi-cuppone/) (M2, 2022). Now PhD student at King's College London.
-- [Luca Arnaboldi](https://www.arnaboldi.lu/) (MSc, 2022), co-supervised with Florent Krzakala. Now PhD student at EPFL.
-- [Alexandre de Skowronski](https://www.linkedin.com/in/alexdesko/?originalSubdomain=ch) (MSc, 2022), co-supervised with Florent Krzakala. Now data scientist at Quanthome.
-- [Marie Sellier-Prono](https://www.lpens.ens.psl.eu/laboratoire/annuaire/?id=1294) (MSc, 2022), co-supervised with Florent Krzakala. Now PhD student at LPENS.
+- [Luca Arnaboldi](https://www.arnaboldi.lu/) (MSc, 2022), co-supervised with Florent Krzakala. Now at Exa Labs Inc.
+- [Alexandre de Skowronski](https://scholar.google.com/citations?user=Vv0WyKoAAAAJ&hl=fr) (MSc, 2022), co-supervised with Florent Krzakala. Now PhD student at UNIL.
+- [Marie Sellier-Prono](https://mariesellierprono.github.io/) (MSc, 2022), co-supervised with Florent Krzakala. Now postdoc at TUM (Munich).
 - [Luca Pesce](https://lucpoisson.github.io/) (MSc, 2021), co-supervised with Florent Krzakala. Now postdoc at Harvard.
 - [Alessandro Pacco](https://scholar.google.com/citations?user=H5ozprkAAAAJ&hl=it) (MSc, 2021), co-supervised with Florent Krzakala. Now postdoc at Johns Hopkins.
