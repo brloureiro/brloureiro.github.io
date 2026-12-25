@@ -1,88 +1,76 @@
-name: deploy
+# Builds the site with Jekyll and publishes it to the gh-pages branch, which
+# GitHub Pages serves (Settings › Pages: "Deploy from a branch", gh-pages / root).
+#
+# Runs on every push to master/main, nightly (to pick up edits to the private
+# wiki), and on demand from the Actions tab ("Run workflow").
+#
+# Group wiki (optional): set three repository secrets
+#   WIKI_REPO_TOKEN  read-only token for the private wiki repository
+#   WIKI_PASSWORD    the passphrase you give to group members
+#   WIKI_SALT        32 hex characters, from `openssl rand -hex 16`
+# and `wiki.enabled: true` in _config.yml. See README, "Group wiki".
+
+name: Build and deploy
 
 on:
   push:
-    branches:
-      - master
-      - main
-  pull_request:
-    branches:
-      - master
-      - main
+    branches: [master, main]
   schedule:
-    - cron: "17 4 * * *" # nightly, to publish new edits to the private wiki
+    - cron: "17 4 * * *"
   workflow_dispatch:
-
-# Group wiki: needs three repository secrets.
-#   WIKI_REPO_TOKEN  read-only token for the private wiki repository
-#   WIKI_PASSWORD    the passphrase given to group members
-#   WIKI_SALT        32 hex characters, from `openssl rand -hex 16`
-# Without them the website is published as usual, without the wiki.
-env:
-  WIKI_REPO: brloureiro/group-wiki # the private repository holding the wiki pages
 
 permissions:
   contents: write
 
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  WIKI_REPO: brloureiro/group-wiki   # the private repository holding the wiki pages
+
 jobs:
   deploy:
-    # available images: https://github.com/actions/runner-images#available-images
     runs-on: ubuntu-latest
     env:
       WIKI_TOKEN: ${{ secrets.WIKI_REPO_TOKEN }}
+      WIKI_PASSWORD: ${{ secrets.WIKI_PASSWORD }}
+      WIKI_SALT: ${{ secrets.WIKI_SALT }}
     steps:
-      - name: Checkout 🛎️
+      - name: Check out
         uses: actions/checkout@v7
 
       - name: Make sure no wiki page was committed to this public repository
         run: |
           if [ -n "$(git ls-files _wiki)" ]; then
-            echo "::error::Files under _wiki/ are committed to this PUBLIC repository. Remove them with 'git rm -r --cached _wiki': wiki pages belong in the private repository."
+            echo "::error::Files under _wiki/ are committed to this PUBLIC repository. Remove them with 'git rm -r --cached _wiki' — wiki pages belong in the private repository."
             exit 1
           fi
 
       - name: Fetch the private wiki
-        if: env.WIKI_TOKEN != '' && github.event_name != 'pull_request'
+        if: env.WIKI_TOKEN != ''
         uses: actions/checkout@v7
         with:
           repository: ${{ env.WIKI_REPO }}
           token: ${{ secrets.WIKI_REPO_TOKEN }}
           path: _wiki
 
-      - name: Setup Ruby
+      - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.2"
+          ruby-version: "3.3"
           bundler-cache: true
 
-      - name: Update _config.yml ⚙️
-        uses: fjogeleit/yaml-update-action@v0.13.1
-        with:
-          commitChange: false
-          valueFile: "_config.yml"
-          propertyPath: "giscus.repo"
-          value: ${{ github.repository }}
-
-      - name: Install and Build 🔧
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y imagemagick
-
-          pip3 install --upgrade jupyter
-          npm install -g mermaid.cli
-          npm install -g purgecss
-          export JEKYLL_ENV=production
-          bundle exec jekyll build
-          purgecss -c purgecss.config.js
-
-      - name: Encrypt the wiki 🔒
-        run: bash .github/staticrypt/encrypt-wiki.sh _site
+      - name: Build
+        run: bundle exec jekyll build
         env:
-          WIKI_PASSWORD: ${{ secrets.WIKI_PASSWORD }}
-          WIKI_SALT: ${{ secrets.WIKI_SALT }}
+          JEKYLL_ENV: production
 
-      - name: Deploy 🚀
-        if: github.event_name != 'pull_request'
+      - name: Encrypt the wiki
+        run: bash .github/staticrypt/encrypt-wiki.sh _site
+
+      - name: Publish to gh-pages
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           folder: _site
+          branch: gh-pages

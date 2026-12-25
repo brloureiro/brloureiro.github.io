@@ -1,8 +1,11 @@
-# Local preview with the group wiki switched on, whatever _config.yml says:
+# Local preview settings, applied on top of _config.yml. The wiki is switched
+# on; the blog ("Notebook") is off until you set blog.enabled to true below:
 #
-#   bundle exec jekyll serve --config _config.yml,_config.preview.yml
+#   bundle exec jekyll serve --drafts --config _config.yml,_config.preview.yml
 #
-# The wiki only appears if its pages are in _wiki/ (never committed here).
+# The wiki only appears if its pages are in _wiki/ (see README, "Group wiki").
 
+blog:
+  enabled: false   # set to true to preview the Notebook
 group_wiki:
   enabled: true

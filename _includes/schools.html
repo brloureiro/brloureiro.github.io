@@ -1,0 +1,21 @@
+{%- comment -%} Schools grouped by year. Param: years (optional limit). {%- endcomment -%}
+{%- assign groups = site.data.teaching.schools | group_by: "year" -%}
+{%- assign limit = include.years | default: groups.size -%}
+<div class="years">
+{%- for g in groups limit: limit %}
+  <div class="year">
+    <span class="year__n">{{ g.name }}</span>
+    <ul>
+      {%- for s in g.items %}
+      <li>
+        {%- assign sname = s.name | markdownify | remove: "<p>" | remove: "</p>" | strip -%}
+        {%- if s.url %}<a href="{% include href.html url=s.url %}">{{ sname }}</a>{% else %}{{ sname }}{% endif -%}
+        {%- if s.when %} <span class="when">· {{ s.when }}</span>{% endif -%}
+        {%- if s.with %} <span class="when">· with</span> {{ s.with | markdownify | remove: "<p>" | remove: "</p>" | strip }}{% endif -%}
+        {%- for l in s.links %}{% if forloop.first %} <span class="when">·</span>{% endif %} <span class="extra"><a href="{% include href.html url=l.url %}">{{ l.label }}</a></span>{% endfor -%}
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+{%- endfor %}
+</div>

@@ -1,0 +1,19 @@
+{%- comment -%}
+  One row of a people list: name ······ right-hand text, with an optional
+  italic line underneath.
+  Params: name, url, right, note (HTML), now
+{%- endcomment -%}
+<li>
+  <div class="person__line">
+    {%- if include.url %}<a href="{% include href.html url=include.url %}">{{ include.name }}</a>{% else %}<span>{{ include.name }}</span>{% endif -%}
+    <span class="person__leader" aria-hidden="true"></span>
+    <span class="person__when">{{ include.right }}</span>
+  </div>
+  {%- if include.note != blank or include.now != blank %}
+  <div class="person__note">
+    {{- include.note -}}
+    {%- if include.note != blank and include.now != blank %} · {% endif -%}
+    {%- if include.now != blank %}<span class="person__now">now {{ include.now }}</span>{% endif -%}
+  </div>
+  {%- endif %}
+</li>

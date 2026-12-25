@@ -1,0 +1,157 @@
+# =============================================================================
+#  The group — everyone is shown on /group/; the home page (§ ii) shows only the
+#  current members.
+#  Each person needs a `name`; everything else is optional.
+#  `url` makes the name a link. `with` lists co-supervisors.
+#  Lists are shown in the order written here.
+# =============================================================================
+
+intro: >-
+
+# --- Current members ----------------------------------------------------------
+# `since`: year they joined.
+
+postdocs:
+  - name: Alexis Aymé
+    url: https://alexisayme.github.io/
+    since: 2024
+  - name: Pierre Mergny
+    url: https://scholar.google.com/citations?user=emzl03AAAAAJ&hl=fr
+    since: 2025
+  - name: Victor Issa
+    url: https://victorissa.fr/
+    since: 2026
+    with: Raphaël Berthier
+  - name: Christophe Vautier
+    url: https://scholar.google.com/citations?user=SF3NRqYAAAAJ&hl=en
+    since: 2026
+    with: Marylou Gabrié
+
+phd:
+  - name: Arie Wortsman
+    url: https://scholar.google.com/citations?user=O3qupqEAAAAJ&hl=en
+    since: 2024
+  - name: Clément Loup-Forest
+    url: https://www.linkedin.com/in/cl%C3%A9ment-loup-forest-734925256/
+    since: 2025
+  - name: Luigi Fogliani
+    url: https://scholar.google.com/citations?user=dKTyHqEAAAAJ&hl=fr
+    since: 2025
+    with: Marylou Gabrié
+  - name: Julian Brandon
+    url: https://scholar.google.com/citations?user=SPju-2EAAAAJ&hl=en
+    since: 2026
+    with: Arthur Pellegrino & Alex Cayco-Gajic
+
+# Currently visiting. `role` is shown on the right.
+visiting: []
+
+# --- Former members (newest first) -------------------------------------------
+# `stage` and `year` are shown on the right; `from`, `with` and `now`
+# are shown underneath in italics.
+
+former:
+  - name: Leonardo Defilippis
+    url: https://scholar.google.com/citations?user=-df-QMIAAAAJ
+    stage: PhD
+    year: 2023–2026
+  - name: Francesco Insulla
+    url: https://scholar.google.com/citations?user=YrgrSwoAAAAJ&hl=en
+    stage: Summer intern
+    year: 2026
+    from: Stanford University
+    now: PhD at Stanford
+  - name: Janis Aiad
+    url: https://janisaiad.github.io/
+    stage: M2 intern
+    year: 2026
+    from: M2 MVA
+    now: PhD at Caltech
+  - name: João Alcindo Ribeiro de Azevedo
+    stage: M2 intern
+    year: 2026
+    from: EMAp-FGV
+    now: M2 IASD
+  - name: Lorenzo Rizzi
+    stage: M2
+    year: 2026
+    now: PhD at SISSA
+  - name: Théo Goix
+    stage: M1 intern
+    year: 2026
+    from: DIENS
+  - name: Akanksha Das
+    stage: Summer intern
+    year: 2026
+    from: ISI Kolkata
+  - name: Roman Soletskyi
+    url: https://www.linkedin.com/in/romansoletskyi/
+    stage: M2
+    year: 2024
+    with: Marylou Gabrié
+    now: at Mistral AI
+  - name: Simone Maria Giancola
+    url: https://simonegiancola09.github.io/
+    stage: MSc
+    year: 2023
+    from: Bocconi
+    now: PhD at Orsay
+  - name: Noemi Cuppone
+    url: https://kclpure.kcl.ac.uk/portal/en/persons/noemi-cuppone/
+    stage: M2
+    year: 2022
+    now: PhD at King's College London
+  - name: Luca Arnaboldi
+    url: https://www.arnaboldi.lu/
+    stage: MSc
+    year: 2022
+    with: Florent Krzakala
+    now: at Exa Labs Inc.
+  - name: Alexandre de Skowronski
+    url: https://scholar.google.com/citations?user=Vv0WyKoAAAAJ&hl=fr
+    stage: MSc
+    year: 2022
+    with: Florent Krzakala
+    now: PhD at UNIL
+  - name: Marie Sellier-Prono
+    url: https://mariesellierprono.github.io/
+    stage: MSc
+    year: 2022
+    with: Florent Krzakala
+    now: postdoc at TUM (Munich)
+  - name: Luca Pesce
+    url: https://lucpoisson.github.io/
+    stage: MSc
+    year: 2021
+    with: Florent Krzakala
+    now: postdoc at Harvard
+  - name: Alessandro Pacco
+    url: https://scholar.google.com/citations?user=H5ozprkAAAAJ&hl=it
+    stage: MSc
+    year: 2021
+    with: Florent Krzakala
+    now: postdoc at Johns Hopkins
+
+# --- Past visitors (newest first) --------------------------------------------
+
+visitors:
+  - name: Sota Nishiyama
+    url: https://sotanishy.github.io/
+    dates: Oct – Dec 2026
+    position: PhD student, University of Tokyo
+  - name: Hee Bin Yoo
+    url: https://bi.snu.ac.kr/members/heebin-yoo.html
+    dates: Feb – Mar 2026
+    position: PhD student, Seoul National University
+  - name: Nikolaos Tsilivis
+    url: https://cims.nyu.edu/~nt2231/page.html
+    dates: Oct – Dec 2025
+    position: PhD student, New York University
+  - name: Theodor Misiakiewicz
+    url: https://misiakie.github.io/
+    dates: Jun – Jul 2025
+    position: Assistant Professor, Yale University
+  - name: Gibbs Nwemadji
+    url: https://datascience.sissa.it/person/236/arsene-gibbs-nwemadji-tiako
+    dates: Mar – May 2025
+    position: PhD student, SISSA

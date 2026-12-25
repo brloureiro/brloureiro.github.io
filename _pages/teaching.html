@@ -1,0 +1,27 @@
+---
+title: Teaching
+kicker: Courses, schools &amp; lecture notes
+permalink: /teaching/
+wide: true
+description: Courses, summer schools and lecture notes by Bruno Loureiro.
+---
+{%- comment -%}
+  Everything on this page comes from _data/teaching.yml.
+{%- endcomment -%}
+<div class="teaching" style="margin-top: 0">
+  <div class="teaching__courses">
+    <h2 class="label label--ink">Courses</h2>
+    {% include courses.html %}
+    <h2 class="label label--ink" style="margin-top: 40px">Organised</h2>
+    <div class="organised">
+      {%- for o in site.data.teaching.organised %}
+      <p><a href="{% include href.html url=o.url %}">{{ o.name | markdownify | remove: "<p>" | remove: "</p>" | strip }}</a> <span class="soft">— {{ o.text }}</span></p>
+      {%- endfor %}
+    </div>
+  </div>
+  <div class="teaching__schools">
+    <h2 class="label label--ink">Schools, tutorials &amp; lecture notes</h2>
+    {% include schools.html %}
+    {% include drawings.html names="faraday schrodinger eddington" spot="teaching-page" %}
+  </div>
+</div>

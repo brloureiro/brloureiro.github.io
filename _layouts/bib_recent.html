@@ -1,0 +1,25 @@
+---
+---
+{%- comment -%}
+  One paper in "Recent works" on the home page, rendered by jekyll-scholar
+  from _bibliography/papers.bib. The full entry is in _layouts/bib.html.
+{%- endcomment -%}
+{%- if entry.abbr -%}{%- assign label = entry.abbr -%}
+{%- elsif entry.journal -%}{%- assign label = entry.journal -%}
+{%- elsif entry.eprint or entry.arxiv -%}{%- assign label = "arXiv" -%}
+{%- else -%}{%- assign label = "" -%}{%- endif -%}
+{%- if entry.url -%}{%- assign main = entry.url -%}
+{%- elsif entry.html -%}{%- assign main = entry.html -%}
+{%- elsif entry.arxiv -%}{%- assign main = "https://arxiv.org/abs/" | append: entry.arxiv -%}
+{%- elsif entry.eprint -%}{%- assign main = "https://arxiv.org/abs/" | append: entry.eprint -%}
+{%- elsif entry.doi -%}{%- assign main = "https://doi.org/" | append: entry.doi -%}
+{%- else -%}{%- assign main = "" -%}{%- endif -%}
+{% if main != "" %}<a class="t" href="{{ main }}">{{ entry.title }}</a>{% else %}<span class="t">{{ entry.title }}</span>{% endif %}
+<div class="meta">
+  {%- for a in entry.author_array -%}
+    {%- unless forloop.first %}, {% endunless -%}
+    {%- assign firsts = a.first | split: " " -%}
+    {%- for f in firsts -%}{{ f | slice: 0 }}. {% endfor -%}
+    {%- if a.prefix and a.prefix != "" %}{{ a.prefix }} {% endif -%}
+    {{ a.last }}
+  {%- endfor %} · <span class="venue">{{ label }} {{ entry.year }}{% if entry.note_web %}, {{ entry.note_web | downcase }}{% endif %}</span></div>

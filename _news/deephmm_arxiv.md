@@ -1,5 +1,4 @@
 ---
-layout: post
 date: 2020-12-14 11:00:00-0400
 inline: true
 ---

@@ -1,0 +1,17 @@
+{%- comment -%}
+One ink drawing, picked at random on every visit.
+  names: one or more drawings from _data/drawings.yml, separated by spaces
+  spot:  where it sits; gives the class drawings--SPOT, styled in main.css
+Without JavaScript, the first name is shown.
+{%- endcomment -%}
+{%- assign drawing_names = include.names | split: " " -%}
+<div class="drawings drawings--{{ include.spot }}">
+{%- for name in drawing_names -%}
+{%- assign d = site.data.drawings[name] -%}
+{%- capture src -%}/assets/img/drawings/{{ name }}.png{%- endcapture -%}
+<img class="drawing drawing--{{ name }}" src="{{ src | relative_url }}" width="{{ d.width }}" height="{{ d.height }}" alt="{{ d.alt | escape }}" loading="lazy"{% unless forloop.first %} hidden{% endunless %}>
+{%- endfor -%}
+{%- if drawing_names.size > 1 -%}
+<script>(function () { var all = document.currentScript.parentNode.querySelectorAll("img"), pick = Math.floor(Math.random() * all.length); all.forEach(function (img, i) { img.hidden = i !== pick; }); })();</script>
+{%- endif -%}
+</div>

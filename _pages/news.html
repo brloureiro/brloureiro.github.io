@@ -1,0 +1,18 @@
+---
+title: News
+kicker: From the group
+permalink: /news/
+wide: true
+---
+{%- comment -%}
+  Each file in _news/ is one item; its `date` orders the list.
+{%- endcomment -%}
+<ol class="news">
+{%- assign items = site.news | sort: "date" | reverse %}
+{%- for item in items %}
+  <li>
+    <time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%-d %b %Y" }}</time>
+    <div class="body">{{ item.content }}</div>
+  </li>
+{%- endfor %}
+</ol>

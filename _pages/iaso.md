@@ -2,6 +2,7 @@
 layout: page
 permalink: /teaching/iaso
 title: Statistical Learning II
+kicker: Course page · Fall 2026 · L3 IASO, Université Paris-Dauphine
 description:
 nav: false
 nav_order: 5
@@ -51,7 +52,7 @@ The material in this course takes inspiration from the following excellent resso
 | Oct 07     | Least Squares (continued) | [Slides](/assets/iaso/lecture5.pdf) <br> [TD](/assets/iaso/td4.pdf) & [TP](/assets/iaso/td4.ipynb) |
 | Oct 14     | Bias-Variance decomposition | [Slides](/assets/iaso/lecture6.pdf)  <br> [Notes](/assets/iaso/notes_lec6.pdf) |
 | Oct 21     | Bias-Variance decomposition (continued) | [Slides](/assets/iaso/lecture7.pdf)  <br> [TD](/assets/iaso/td5.pdf) |
-| Oct 28     | Midtern exam |  |
+| Oct 28     | Midterm exam |  |
 | Nov 04     | No class |  |
 | Nov 11     | Holiday (Armistice) | |
 | Nov 18     | Bias-Variance decomposition (continued) | [Slides](/assets/iaso/lecture8.pdf) |

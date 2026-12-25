@@ -1,0 +1,21 @@
+{%- comment -%}
+  A numbered figure: image, GIF or short video, with a caption.
+
+    {% include figure.html src="/assets/blog/my-post/descent.gif" caption="Gradient descent on …" %}
+
+  Params: src (required), caption, alt, width (e.g. "70%"), wide=true (bleeds
+  past the text column on large screens). Videos (.mp4/.webm) loop silently.
+{%- endcomment -%}
+{%- assign fig_n = fig_n | default: 0 | plus: 1 -%}
+{%- assign ext = include.src | split: "." | last | downcase -%}
+{%- if include.src contains "://" %}{% assign fsrc = include.src %}{% else %}{% assign fsrc = include.src | relative_url %}{% endif -%}
+<figure class="fig{% if include.wide %} fig--wide{% endif %}">
+  {%- if ext == "mp4" or ext == "webm" %}
+  <video src="{{ fsrc }}" autoplay loop muted playsinline{% if include.width %} style="width: {{ include.width }}"{% endif %}{% if include.alt %} aria-label="{{ include.alt }}"{% endif %}></video>
+  {%- else %}
+  <img src="{{ fsrc }}" alt="{{ include.alt | default: include.caption | strip_html | remove: '$' | escape }}" loading="lazy"{% if include.width %} style="width: {{ include.width }}"{% endif %}>
+  {%- endif %}
+  {%- if include.caption %}
+  <figcaption><span class="sc">Fig. {{ fig_n }}.</span> {{ include.caption | markdownify | remove: "<p>" | remove: "</p>" | strip }}</figcaption>
+  {%- endif %}
+</figure>

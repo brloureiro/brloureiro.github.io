@@ -1,0 +1,17 @@
+<footer class="site-footer">
+  <div>
+    <div class="name">{{ site.author.name }}</div>
+    <address>{{ site.author.address }}</address>
+    <a href="mailto:{{ site.author.email }}" style="display: inline-block; margin-top: 8px">{{ site.author.email }}</a>
+  </div>
+  <nav aria-label="Elsewhere">
+    {%- for link in site.footer_links %}
+    {%- assign href = link.url %}{% if href contains "://" %}{% else %}{% assign href = link.url | relative_url %}{% endif %}
+    <a href="{{ href }}">{{ link.label }}</a>
+    {%- endfor %}
+    {%- if site.group_wiki.enabled %}
+    <a href="{{ '/wiki/' | relative_url }}" title="For group members (passphrase)">{{ site.group_wiki.title }}<svg aria-hidden="true" width="11" height="12" viewBox="0 0 11 12" style="margin-left: 5px; vertical-align: -1px"><rect x="1" y="5" width="9" height="6.5" rx="1" fill="none" stroke="currentColor"/><path d="M3 5 V3.5 a2.5 2.5 0 0 1 5 0 V5" fill="none" stroke="currentColor"/></svg></a>
+    {%- endif %}
+  </nav>
+  <p class="colophon">© {{ site.time | date: "%Y" }} {{ site.author.name }}. Built with Jekyll, hosted on GitHub Pages.</p>
+</footer>

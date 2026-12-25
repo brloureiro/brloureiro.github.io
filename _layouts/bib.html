@@ -1,0 +1,47 @@
+---
+---
+{%- comment -%}
+  One publication, rendered by jekyll-scholar from _bibliography/papers.bib.
+  Optional BibTeX fields used here (not shown in the BibTeX box):
+    abbr  – short venue label shown on the left (e.g. ICML, NeurIPS)
+    arxiv – arXiv id (e.g. 2302.08923), adds an "arXiv" link
+    pdf   – full URL, or a file name inside /assets/pdf/
+    html  – link to the publisher's page
+    note_web – a short remark such as "Oral" or "Spotlight"
+{%- endcomment -%}
+{%- assign venue = entry.booktitle | default: entry.journal -%}
+{%- if entry.abbr -%}{%- assign label = entry.abbr -%}
+{%- elsif entry.archiveprefix == "arXiv" or entry.eprint -%}{%- assign label = "arXiv" -%}
+{%- else -%}{%- assign label = "" -%}{%- endif -%}
+{%- if entry.url -%}{%- assign main = entry.url -%}
+{%- elsif entry.html -%}{%- assign main = entry.html -%}
+{%- elsif entry.arxiv -%}{%- assign main = "https://arxiv.org/abs/" | append: entry.arxiv -%}
+{%- elsif entry.eprint -%}{%- assign main = "https://arxiv.org/abs/" | append: entry.eprint -%}
+{%- elsif entry.doi -%}{%- assign main = "https://doi.org/" | append: entry.doi -%}
+{%- else -%}{%- assign main = "" -%}{%- endif -%}
+<div class="pub" id="{{ entry.key }}">
+  <div class="pub__venue">{{ label }}</div>
+  <div>
+    <div class="pub__title">{% if main != "" %}<a href="{{ main }}">{{ entry.title }}</a>{% else %}{{ entry.title }}{% endif %}</div>
+    <div class="pub__authors">
+      {%- for a in entry.author_array -%}
+        {%- assign full = a.first | append: " " | append: a.prefix | append: " " | append: a.last | replace: "  ", " " | strip -%}
+        {%- if forloop.length > 1 and forloop.last %} and {% elsif forloop.index > 1 %}, {% endif -%}
+        {%- if site.scholar.last_name contains a.last -%}<span class="me">{{ full }}</span>{%- else -%}{{ full }}{%- endif -%}
+      {%- endfor -%}
+    </div>
+    {%- if venue or entry.note_web %}
+    <div class="pub__where">{{ venue }}{% if venue and entry.year %}, {{ entry.year }}{% endif %}{% if entry.note_web %} — {{ entry.note_web }}{% endif %}</div>
+    {%- endif %}
+    <div class="pub__links">
+      {%- if entry.arxiv %}<a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>{% elsif entry.eprint and entry.url == nil %}<a href="https://arxiv.org/abs/{{ entry.eprint }}">arXiv</a>{% endif %}
+      {%- if entry.pdf %}{% if entry.pdf contains "://" %}<a href="{{ entry.pdf }}">PDF</a>{% else %}<a href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}">PDF</a>{% endif %}{% endif %}
+      {%- if entry.html and entry.html != main %}<a href="{{ entry.html }}">HTML</a>{% endif %}
+      {%- if entry.doi %}<a href="https://doi.org/{{ entry.doi }}">DOI</a>{% endif %}
+      {%- if entry.abstract %}
+      <details><summary>Abstract</summary><div class="pub__drawer">{{ entry.abstract }}</div></details>
+      {%- endif %}
+      <details><summary>BibTeX</summary><div class="pub__drawer"><pre>{{ entry.bibtex | xml_escape }}</pre></div></details>
+    </div>
+  </div>
+</div>

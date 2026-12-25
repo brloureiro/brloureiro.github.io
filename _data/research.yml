@@ -1,0 +1,22 @@
+# =============================================================================
+#  Research — the three threads in § i of the home page.
+#  `glyph` picks the small drawing above each title:
+#    physics | probability | network   (or leave it out for none)
+# =============================================================================
+
+threads:
+  - title: Statistical Physics
+    glyph: physics
+    text: >-
+      Statistical physics provide us not only a toolbox (replica & cavity methods, DMFT, Kac-Rice formula, etc.) to attack high-dimensional problems but also a scientific point of view on the theory of learning.
+    keywords: phase transitions · statistical-to-computational gaps · approximate message passing
+  - title: High-dimensional Probability
+    glyph: probability
+    text: >-
+      Many of the challenges we face when studying neural networks are naturally framed in the language of probability. Different from classical probability theory where the probability space is fixed, we must tame random probability measures defined on increasing sample spaces. 
+    keywords: random matrix theory · concentration of measure · universality
+  - title: Machine Learning
+    glyph: network
+    text: >-
+      Despite the incredible progress in AI, our mathematical understanding of why neural networks are unreasonably effective statistical models is unarguably behind. My research aims to reduce this gap, drawing inspiration from the pressing questions arising from ML practice.  
+    keywords: feature learning · scaling laws · training dynamics · attention mechanism · generative modelling

@@ -1,13 +1,18 @@
-_site
-.bundle
-.sass-cache
-.jekyll-cache
+_site/
+.jekyll-cache/
 .jekyll-metadata
-.DS_store
-.ruby-version
-.tweet-cache
+.sass-cache/
+.bundle/
+vendor/
 Gemfile.lock
+.DS_Store
 node_modules/
-vendor
-# The group wiki is private: its pages must never be committed to this public repository.
+
+# The group wiki lives in a separate PRIVATE repository. For local preview,
+# clone it here; it must never be committed to this public repository.
 _wiki
+
+# Local leftovers that must not be published
+.backup-*
+.sync_journal.db*
+.tweet-cache

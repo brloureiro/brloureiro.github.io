@@ -1,0 +1,39 @@
+---
+title: Research group
+kicker: Current and former members
+permalink: /group/
+wide: true
+description: Current members, former members and past visitors of Bruno Loureiro's research group.
+---
+{%- comment -%}
+  Everything on this page comes from _data/group.yml.
+{%- endcomment -%}
+{%- assign group = site.data.group -%}
+<div class="group-page">
+  {%- if group.intro and group.intro != "" %}<p class="lede">{{ group.intro }}</p>{% endif %}
+  {% include group-current.html heading="h2" %}
+
+  <div class="past">
+    <h2 class="label">Former members</h2>
+    <ul class="people people--cols">
+      {%- for p in group.former %}
+        {%- capture right %}{{ p.stage }}{% if p.stage and p.year %}, {% endif %}{{ p.year }}{% endcapture %}
+        {%- capture note -%}
+          {%- if p.from %}from {{ p.from }}{% endif -%}
+          {%- if p.from and p.with %} · {% endif -%}
+          {%- if p.with %}with {{ p.with }}{% endif -%}
+        {%- endcapture -%}
+        {%- include person.html name=p.name url=p.url right=right note=note now=p.now %}
+      {%- endfor %}
+    </ul>
+
+    {%- if group.visitors and group.visitors.size > 0 %}
+    <h2 class="label" style="margin-top: 36px">Past visitors</h2>
+    <ul class="people people--cols">
+      {%- for p in group.visitors %}
+        {%- include person.html name=p.name url=p.url right=p.dates note=p.position %}
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+</div>

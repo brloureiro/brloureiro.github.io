@@ -1,0 +1,19 @@
+{%- comment -%}
+  MathJax 3. Inline: $...$ or \( ... \); displayed: $$...$$ or \[ ... \].
+  Numbered equations: \begin{equation}\label{eq:x} ... \end{equation}, refer with \eqref{eq:x}.
+  Macros come from `math.macros` in _config.yml.
+{%- endcomment -%}
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [["$", "$"], ["\\(", "\\)"]],
+      displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+      processEscapes: true,
+      tags: "ams",
+      macros: {% if site.math.macros %}{{ site.math.macros | jsonify }}{% else %}{}{% endif %}
+    },
+    options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] },
+    chtml: { scale: 1.02, matchFontHeight: true }
+  };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>

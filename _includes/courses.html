@@ -1,0 +1,14 @@
+{%- comment -%} Courses from _data/teaching.yml. Param: limit (optional). {%- endcomment -%}
+{%- assign courses = site.data.teaching.courses -%}
+{%- assign limit = include.limit | default: courses.size -%}
+{%- for c in courses limit: limit %}
+<div class="course">
+  <div class="course__top"><span class="course__term{% if c.current %} is-current{% endif %}">{{ c.term }}{% if c.status %} · {{ c.status }}{% elsif c.current %} · in progress{% endif %}</span><span>{{ c.level }}</span></div>
+  {%- if c.url %}
+  <a class="course__title" href="{% include href.html url=c.url %}">{{ c.title }}</a>
+  {%- else %}
+  <span class="course__title">{{ c.title }}</span>
+  {%- endif %}
+  {%- if c.where %}<div class="course__where">{{ c.where }}</div>{% endif %}
+</div>
+{%- endfor %}

@@ -1,0 +1,26 @@
+{%- comment -%}
+  Comments through giscus (GitHub Discussions). Shown when repo_id and
+  category_id are filled in _config.yml and the post doesn't set comments: false.
+{%- endcomment -%}
+{%- assign g = site.comments.giscus -%}
+{%- if g.repo_id != blank and g.category_id != blank and page.comments != false %}
+<section class="comments" aria-labelledby="comments-title">
+  <h2 id="comments-title">Correspondence</h2>
+  <p class="soft">Questions, corrections and remarks are welcome below (a GitHub account is needed to comment).</p>
+  <script src="https://giscus.app/client.js"
+    data-repo="{{ g.repo }}"
+    data-repo-id="{{ g.repo_id }}"
+    data-category="{{ g.category }}"
+    data-category-id="{{ g.category_id }}"
+    data-mapping="pathname"
+    data-strict="1"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="top"
+    data-theme="{{ g.theme | default: 'light' }}"
+    data-lang="en"
+    data-loading="lazy"
+    crossorigin="anonymous"
+    async></script>
+</section>
+{%- endif %}

@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<header class="page-head">
+  {%- if page.kicker %}<p class="kicker">{{ page.kicker }}</p>{% endif %}
+  <h1>{% if page.feature == "blog" %}{{ site.blog.title }}{% else %}{{ page.title }}{% endif %}</h1>
+  <div class="double-rule" aria-hidden="true"></div>
+</header>
+<div class="page-body{% unless page.wide %} prose{% endunless %}">
+{{ content }}
+</div>

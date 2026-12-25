@@ -1,0 +1,27 @@
+---
+title: Notebook
+permalink: /blog/
+feature: blog
+wide: true
+---
+{%- comment -%} The blog index. Its title comes from blog.title in _config.yml. {%- endcomment -%}
+<p class="pubs-intro" style="margin-top: 0">{{ site.blog.description }} <a href="{{ '/feed.xml' | relative_url }}">Subscribe (Atom feed)</a>.</p>
+
+{%- assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+{%- for y in years %}
+<h2 class="year-head">{{ y.name }}</h2>
+<ol class="post-list">
+  {%- for p in y.items %}
+  <li>
+    <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%-d %b" }}</time>
+    <div>
+      <a class="post-list__title" href="{{ p.url | relative_url }}">{{ p.title }}</a>
+      {%- if p.subtitle %}<p class="post-list__sub">{{ p.subtitle }}</p>{% endif %}
+      {%- if p.tags.size > 0 %}<p class="post-tags">{% for t in p.tags %}<span>{{ t }}</span>{% endfor %}</p>{% endif %}
+    </div>
+  </li>
+  {%- endfor %}
+</ol>
+{%- else %}
+<p class="soft">No notes yet.</p>
+{%- endfor %}

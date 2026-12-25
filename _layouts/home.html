@@ -1,0 +1,154 @@
+---
+layout: default
+---
+{%- assign group = site.data.group -%}
+{%- assign pos = site.data.positions -%}
+{%- assign teach = site.data.teaching -%}
+
+<section class="titleblock" aria-labelledby="name">
+  <div class="titleblock__main">
+    <p class="kicker">{{ site.author.position }}</p>
+    <h1 id="name">{{ site.author.name }}</h1>
+    <p class="affiliation">{{ site.author.affiliation }}</p>
+    <div class="double-rule" aria-hidden="true"></div>
+    <div class="intro">
+{{ content }}
+    </div>
+  </div>
+  {%- if page.margin_notes %}
+  <ul class="margin-notes" aria-label="Margin notes">
+    {%- for note in page.margin_notes %}
+    <li>{% if note.url %}<a href="{% include href.html url=note.url %}">{{ note.text }}</a>{% else %}<span>{{ note.text }}</span>{% endif %}</li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+</section>
+
+{%- if site.hero_image and site.hero_image != "" %}
+<figure class="plate">
+  <img src="{{ site.hero_image | relative_url }}"{% if site.hero_image_small %} srcset="{{ site.hero_image_small | relative_url }} 1086w, {{ site.hero_image | relative_url }} 2172w" sizes="(max-width: 1180px) 100vw, 1052px"{% endif %} width="2172" height="724" alt="{{ site.hero_image_alt | strip }}">
+  {%- if site.hero_caption %}
+  <figcaption><span class="sc">Fig. I.</span><span style="font-style: italic">{{ site.hero_caption }}</span></figcaption>
+  {%- endif %}
+</figure>
+{%- endif %}
+
+<!-- § i. Research ======================================================= -->
+<section id="research" class="section">
+  <div class="section-head"><span class="num">§ i.</span><h2>Research</h2></div>
+  <div class="threads">
+    {%- for t in site.data.research.threads %}
+    <div class="thread">
+      {% include glyph.html name=t.glyph %}
+      <h3>{{ t.title }}</h3>
+      <p>{{ t.text }}</p>
+      {%- if t.keywords %}<p class="keywords">{{ t.keywords }}</p>{% endif %}
+    </div>
+    {%- endfor %}
+  </div>
+
+  <div class="recent">
+    <div class="recent__aside">
+      <h3 class="label label--ink" style="margin: 0">Recent works</h3>
+      {%- if site.data.recent_works.note %}<p class="hand">{{ site.data.recent_works.note | strip | newline_to_br }}</p>{% endif %}
+      {% include drawings.html names="galileo newton foucault" spot="recent" %}
+    </div>
+    <div class="recent__list">
+      {% bibliography --group_by none --max 5 --template bib_recent %}
+      <a class="more" href="{{ '/publications/' | relative_url }}">Full list of publications →</a>
+    </div>
+  </div>
+
+  {%- if site.blog.enabled and site.blog.home_teaser > 0 and site.posts.size > 0 %}
+  <div class="recent">
+    <div class="recent__aside">
+      <h3 class="label label--ink" style="margin: 0">From the {{ site.blog.title | downcase }}</h3>
+      <p class="hand">longer notes, with maths and code</p>
+    </div>
+    <ol>
+      {%- for p in site.posts limit: site.blog.home_teaser %}
+      <li><span class="n" style="font-size: 17px; flex-basis: 74px">{{ p.date | date: "%b %Y" }}</span><div>
+        <a class="t" href="{{ p.url | relative_url }}">{{ p.title }}</a>
+        {%- if p.subtitle %}<div class="meta">{{ p.subtitle }}</div>{% endif %}
+      </div></li>
+      {%- endfor %}
+      <li><a class="more" href="{{ '/blog/' | relative_url }}">All notes →</a></li>
+    </ol>
+  </div>
+  {%- endif %}
+</section>
+
+<!-- § ii. Group ========================================================= -->
+<section id="group" class="section">
+  <div class="section-head"><span class="num">§ ii.</span><h2>Current Research Group</h2></div>
+  {%- if group.intro %}<p class="lede">{{ group.intro }}</p>{% endif %}
+
+  {% include group-current.html heading="h3" %}
+  <a class="more" href="{{ '/group/' | relative_url }}">Full group, including alumni →</a>
+</section>
+
+<!-- § iii. Positions ===================================================== -->
+<section id="positions" class="section">
+  <div class="section-head"><span class="num">§ iii.</span><h2>Positions</h2>{% include drawings.html names="joule rutherford thomson millikan" spot="group" %}</div>
+  <div class="card">
+    {%- if pos.stamp and pos.stamp != "" %}<p class="stamp">{{ pos.stamp }}</p>{% endif %}
+    <div class="two-col">
+      <div>
+        <h3>{{ pos.phd.title }}</h3>
+        {{ pos.phd.text | markdownify }}
+        {%- if pos.phd.note %}
+        <h4>{{ pos.phd.note_title }}</h4>
+        {{ pos.phd.note | markdownify }}
+        {%- endif %}
+        {%- if pos.phd.timeline %}
+        <div class="timeline-row">
+          <ol class="timeline" aria-label="The PhD calendar">
+            {%- for step in pos.phd.timeline %}
+            <li><strong>{{ step.when }}</strong><span>{{ step.what | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span></li>
+            {%- endfor %}
+          </ol>
+          {% include drawings.html names="demon" spot="positions" %}
+        </div>
+        {%- endif %}
+      </div>
+      <div>
+        <h3>{{ pos.postdocs.title }}</h3>
+        {{ pos.postdocs.text | markdownify }}
+        <dl class="routes">
+          {%- for r in pos.postdocs.routes %}
+          <div class="route">
+            <dt>{% if r.url %}<a class="name" href="{{ r.url }}">{{ r.name }}</a>{% else %}<span class="name">{{ r.name }}</span>{% endif %}{% if r.tag %}<span class="tag">{{ r.tag }}</span>{% endif %}</dt>
+            <dd>{{ r.text | markdownify }}</dd>
+          </div>
+          {%- endfor %}
+        </dl>
+      </div>
+    </div>
+    <p class="contact">Write to <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></p>
+  </div>
+</section>
+
+<!-- § iv. Teaching ======================================================= -->
+<section id="teaching" class="section">
+  <div class="section-head"><span class="num">§ iv.</span><h2>Teaching</h2></div>
+  <div class="teaching">
+    <div class="teaching__courses">
+      <h3 class="label label--ink">Courses</h3>
+      {% include courses.html limit=teach.home_courses %}
+      {%- if teach.organised %}
+      <h3 class="label label--ink" style="margin-top: 40px">Organised</h3>
+      <div class="organised">
+        {%- for o in teach.organised %}
+        <p><a href="{% include href.html url=o.url %}">{{ o.name | markdownify | remove: "<p>" | remove: "</p>" | strip }}</a> <span class="soft">— {{ o.text }}</span></p>
+        {%- endfor %}
+      </div>
+      {%- endif %}
+      {% include drawings.html names="faraday schrodinger eddington" spot="teaching" %}
+    </div>
+    <div class="teaching__schools">
+      <h3 class="label label--ink">Schools, tutorials &amp; lecture notes</h3>
+      {% include schools.html years=teach.home_school_years %}
+      <a class="more" href="{{ '/teaching/' | relative_url }}">Full list of courses →</a>
+    </div>
+  </div>
+</section>

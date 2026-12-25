@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
+<head>
+{% include head.html %}
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="wrap">
+{% include header.html %}
+<main id="content">
+{{ content }}
+</main>
+{% include footer.html %}
+</div>
+<script>
+  /* Close the Projects dropdown when clicking elsewhere or pressing Escape. */
+  (function () {
+    var menus = document.querySelectorAll('details.nav-dd');
+    document.addEventListener('click', function (e) {
+      menus.forEach(function (d) { if (d.open && !d.contains(e.target)) d.open = false; });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') menus.forEach(function (d) {
+        if (d.open) { d.open = false; d.querySelector('summary').focus(); }
+      });
+    });
+  })();
+  /* "Copy" button on code blocks. */
+  document.querySelectorAll('div.highlighter-rouge').forEach(function (block) {
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'copy-code'; btn.textContent = 'copy';
+    btn.addEventListener('click', function () {
+      var code = block.querySelector('code');
+      navigator.clipboard.writeText(code ? code.innerText : '').then(function () {
+        btn.textContent = 'copied'; setTimeout(function () { btn.textContent = 'copy'; }, 1500);
+      });
+    });
+    block.appendChild(btn);
+  });
+</script>
+</body>
+</html>

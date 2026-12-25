@@ -1,0 +1,16 @@
+{%- comment -%}
+  Portrait cards for project pages. Param: people (list with name, role, image, url).
+  Photos are shown whole and in colour; with a url, the photo is a link too.
+{%- endcomment -%}
+<ul class="cards">
+  {%- for p in include.people %}
+  <li>
+    {%- if p.image %}
+    {%- if p.url %}<a href="{% include href.html url=p.url %}" tabindex="-1" aria-hidden="true"><img src="{{ p.image | relative_url }}" alt="" width="140" loading="lazy"></a>
+    {%- else %}<img src="{{ p.image | relative_url }}" alt="{{ p.name | escape }}" width="140" loading="lazy">{% endif %}
+    {%- endif %}
+    {%- if p.url %}<a class="name" href="{% include href.html url=p.url %}">{{ p.name }}</a>{% else %}<span class="name">{{ p.name }}</span>{% endif %}
+    <span class="role">{{ p.role }}</span>
+  </li>
+  {%- endfor %}
+</ul>

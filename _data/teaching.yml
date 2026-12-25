@@ -1,0 +1,154 @@
+# =============================================================================
+#  Teaching — § iv of the home page and the full /teaching/ page.
+#  Newest first. Text fields accept Markdown (links, *italics*).
+# =============================================================================
+
+# How much the home page shows; /teaching/ always shows everything.
+home_courses: 2       # the first N courses below
+home_school_years: 3  # schools from the N most recent years
+
+courses:
+  - term: Winter 2027
+    current: true          # highlights the term in the accent colour
+    status: starts 8 January   # shown after the term; delete this line to show "in progress"
+    title: Mathematics of Deep Learning
+    url: /teaching/iasd2027
+    level: M2 IASD
+    where: Master IASD — PSL
+  - term: Fall 2026
+    title: Statistical Learning II
+    url: /teaching/iaso
+    level: L3 IASO
+    where: Université Paris-Dauphine — PSL
+  - term: Winter 2026
+    title: Mathematics of Deep Learning
+    url: /teaching/iasd2026
+    level: M2 IASD
+    where: Master IASD — PSL
+  - term: Fall 2025
+    title: Statistical Learning II
+    url: /teaching/iaso2025
+    level: L3 IASO
+    where: Université Paris-Dauphine — PSL
+  - term: Winter 2025
+    title: Mathematics of Deep Learning
+    url: /teaching/iasd2025
+    level: M2 IASD & MASH
+    where: PSL
+  - term: Fall 2024
+    title: Statistical Learning II
+    url: /teaching/iaso2024
+    level: L3 IASO
+    where: Université Paris-Dauphine — PSL
+  - term: 2021/2022
+    title: Statistical Physics for Optimization and Learning
+    level: Teaching assistant
+    where: EPFL
+  - term: Winter 2021
+    title: Statistical Physics for Optimization and Learning
+    url: https://sphinxteam.github.io/EPFLDoctoralLecture2021/
+    level: Teaching assistant
+    where: EPFL
+
+organised:
+  - name: PSL Week, *Statistical Physics and Machine Learning*
+    url: https://brloureiro.github.io/psl-week/
+    text: fifth edition, with Antoine Maillard; earlier editions with Francis Bach and Giulio Biroli.
+  - name: LemanTh 2027
+    url: https://leman-th.github.io/
+    text: Lausanne Event on Machine Learning and Neural Network Theory, Bernoulli Center, EPFL, 3–7 May 2027; with Florent Krzakala.
+
+# Schools, tutorials and lecture courses. `year` groups them.
+# `with` and `links` are optional.
+schools:
+  - year: 2026
+    name: School on Analytical Connectionism 2026
+    url: https://www.analytical-connectionism.net/school/2026/
+    when: 17–28 August
+  - year: 2026
+    name: InformedAI Summer School 2026
+    url: https://informed-ai.net/summer-school-june-2026-schedule/
+    when: 15–18 June
+    links:
+      - { label: notes, url: /assets/pdf/informed_school.pdf }
+  - year: 2026
+    name: Matrices et tenseurs aléatoires pour l'inférence et l'apprentissage
+    url: https://gdr-iasis.cnrs.fr/reunions/matrices-et-tenseurs-aleatoires-pour-linference-et-lapprentissage/
+    when: 8 June
+  - year: 2026
+    name: 5th Workshop on Statistical Physics
+    url: https://fisindico.uniandes.edu.co/event/23/
+    when: 13–17 April
+  - year: 2026
+    name: Spring College in the Physics of Complex Systems
+    url: https://indico.ictp.it/event/11133
+    when: 16–27 February
+    with: "[Mauro Pastore](https://www.ictp.it/member/mauro-pastore)"
+    links:
+      - { label: recordings, url: "https://indico.ictp.it/event/11133/other-view?view=ictptimetable" }
+
+  - year: 2025
+    name: "Statistical Physics & Machine Learning: moving forward"
+    url: https://cargese2025.github.io/
+    when: 5–15 August
+    links:
+      - { label: notes, url: /assets/pdf/cargese2025.pdf }
+  - year: 2025
+    name: XV Escola do CBPF
+    url: https://escola.cbpf.br/cursos/fisica-estatistica-machine-learning
+    when: 21 July – 1 August
+  - year: 2025
+    name: INFORMS APS 2025 Summer School
+    url: https://informs-aps.isye.gatech.edu/summer-school/speakers
+    when: 21–29 June
+    links:
+      - { label: lectures, url: "https://www.youtube.com/@AppliedProbabilitySociety" }
+  - year: 2025
+    name: Nordita 2025 Winter School
+    url: https://indico.fysik.su.se/event/8856/
+    when: 13–24 January
+  - year: 2025
+    name: XV Bangalore School on Statistical Physics
+    url: https://www.icts.res.in/program/bssp2024
+    when: 13–24 January
+
+  - year: 2024
+    name: PSL Week 2024/2025, *Statistical Physics and Machine Learning*
+    url: https://brloureiro.github.io/psl-week/editions/2024-2025/
+    when: 25–29 November
+    with: "[Francis Bach](https://www.di.ens.fr/~fbach/) and [Giulio Biroli](https://www.lpens.ens.psl.eu/giulio-biroli/)"
+  - year: 2024
+    name: 2024 Princeton Machine Learning Theory Summer School
+    url: https://mlschool.princeton.edu/previous
+    when: 6–15 August
+    links:
+      - { label: notes, url: /assets/pdf/NotesPrinceton_BL.pdf }
+  - year: 2024
+    name: Archimedes Workshop on the Foundations of Modern AI
+    url: https://www.corelab.ntua.gr/aifoundations2024/
+    when: 3–4 July
+    links:
+      - { label: slides, url: /assets/pdf/archimedes2024.pdf }
+  - year: 2024
+    name: PSL Week 2023/2024, *Statistical Physics and Machine Learning*
+    url: https://brloureiro.github.io/psl-week/editions/2023-2024/
+    when: 4–8 March
+    with: "[Francis Bach](https://www.di.ens.fr/~fbach/) and [Giulio Biroli](https://www.lpens.ens.psl.eu/giulio-biroli/)"
+    links:
+      - { label: notes (my part), url: /assets/pdf/psl_week_notes_sgd.pdf }
+
+  - year: 2023
+    name: 6th Advanced Course on Data Science & Machine Learning
+    url: https://acdl2023.icas.cc/
+    when: 10–14 June
+    links:
+      - { label: slides I, url: /assets/pdf/slides_acdl2023_L1.pdf }
+      - { label: slides II, url: /assets/pdf/slides_acdl2023_L2.pdf }
+      - { label: slides III, url: /assets/pdf/slides_acdl2023_L3.pdf }
+
+  - year: 2022
+    name: 5th Advanced Course on Data Science & Machine Learning
+    url: https://acdl2022.icas.cc/
+    when: 22–26 August
+    links:
+      - { label: notes, url: /assets/pdf/notes_acdl2022.pdf }

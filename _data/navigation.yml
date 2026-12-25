@@ -1,0 +1,28 @@
+# Top menu, in order. Numbers (i., ii., …) are added automatically.
+# Internal links start with "/", external ones with "https://".
+# An entry with "children" becomes a dropdown.
+# `feature: blog` shows the entry only when blog.enabled is true in _config.yml.
+
+- label: Research
+  url: /#research
+- label: Group
+  url: /group/
+- label: Positions
+  url: /#positions
+- label: Teaching
+  url: /#teaching
+- label: Publications
+  url: /publications/
+- label: Notebook
+  url: /blog/
+  feature: blog
+- label: Projects
+  children:
+    - label: MAPLE
+      url: /projects/maple/
+    - label: MAGICALL
+      url: https://www.pepr-ia.fr/en/projet/magicall/
+# Shown with a lock, only when group_wiki.enabled is true in _config.yml.
+- label: Wiki
+  url: /wiki/
+  feature: wiki

@@ -1,0 +1,37 @@
+{%- comment -%}
+  Current members of the group, from _data/group.yml.
+  Used on the home page (§ ii) and on /group/.
+  heading: level of the list titles (default h3)
+{%- endcomment -%}
+{%- assign group = site.data.group -%}
+{%- assign heading = include.heading | default: "h3" -%}
+<div class="people-grid">
+  <div>
+    <{{ heading }} class="label">Postdoctoral researchers</{{ heading }}>
+    <ul class="people">
+      {%- for p in group.postdocs %}
+        {%- capture right %}{{ p.since }} –{% endcapture %}
+        {%- if p.with %}{% capture note %}with {{ p.with }}{% endcapture %}{% else %}{% assign note = "" %}{% endif %}
+        {%- include person.html name=p.name url=p.url right=right note=note %}
+      {%- endfor %}
+    </ul>
+    {%- if group.visiting and group.visiting.size > 0 %}
+    <{{ heading }} class="label" style="margin-top: 36px">Visiting</{{ heading }}>
+    <ul class="people">
+      {%- for p in group.visiting %}
+        {%- include person.html name=p.name url=p.url right=p.role note=p.note %}
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+  <div>
+    <{{ heading }} class="label">Doctoral students</{{ heading }}>
+    <ul class="people">
+      {%- for p in group.phd %}
+        {%- capture right %}{{ p.since }} –{% endcapture %}
+        {%- if p.with %}{% capture note %}with {{ p.with }}{% endcapture %}{% else %}{% assign note = "" %}{% endif %}
+        {%- include person.html name=p.name url=p.url right=right note=note %}
+      {%- endfor %}
+    </ul>
+  </div>
+</div>

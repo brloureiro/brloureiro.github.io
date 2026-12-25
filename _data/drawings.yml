@@ -1,0 +1,13 @@
+# The ink drawings in assets/img/drawings/ (NAME.png), used by _includes/drawings.html.
+# A spot lists one or more names; each visit shows one of them, picked at random.
+newton: {width: 675, height: 994, alt: "Newton reads under the apple tree as a neural network falls"}
+galileo: {width: 900, height: 794, alt: "Galileo drops a neural network from the leaning tower of Pisa"}
+faraday: {width: 900, height: 832, alt: "Faraday lowers a neural network into a coil and the needle moves"}
+schrodinger: {width: 900, height: 502, alt: "Schrödinger and his cat wonder about the neural network in the box"}
+eddington: {width: 900, height: 833, alt: "Eddington watches starlight bend around a neural network while Einstein takes notes"}
+demon: {width: 464, height: 1000, alt: "Maxwell's demon carries a neural network up a ladder"}
+thomson: {width: 799, height: 1000, alt: "Thomson bends a beam of neural networks in a cathode-ray tube"}
+rutherford: {width: 782, height: 1000, alt: "Rutherford scatters particles off a neural network"}
+millikan: {width: 900, height: 676, alt: "Millikan watches neural networks float between two charged plates"}
+foucault: {width: 641, height: 1000, alt: "Foucault watches a neural network swing from the dome of the Panthéon"}
+joule: {width: 920, height: 881, alt: "Joule stirs water with a falling neural network and reads the thermometer"}

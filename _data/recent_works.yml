@@ -1,0 +1,8 @@
+# =============================================================================
+#  Recent works — the short list in § i of the home page.
+#  The list is the first five papers of _bibliography/papers.bib; the number
+#  is set by `--max 5` in _layouts/home.html. `note` is the handwritten line
+#  under the heading.
+# =============================================================================
+
+note: Latest papers

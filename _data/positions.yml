@@ -1,0 +1,52 @@
+# =============================================================================
+#  Positions — shown in § iii of the home page.
+#  Text fields marked `|` are Markdown: links, *italics* and paragraphs work.
+# =============================================================================
+
+# Small handwritten tag on the corner of the card. Leave empty ("") to hide.
+stamp: ""
+
+phd:
+  title: Prospective PhD students
+  text: |
+    Prospective PhD students are encouraged to [contact me](mailto:bruno.loureiro@di.ens.fr) with their CV and academic transcripts. I generally follow the French academic calendar (see below), which unfortunately differs from the timeline of graduate applications in many other countries. However, if you're an international student with a strong background in statistical physics and/or applied mathematics, feel free to reach out — I'm happy to discuss potential opportunities on a case-by-case basis.
+  note_title: A note about the French system
+  note: |
+    In France, graduate students typically complete a 3-month research internship (*stage de master*) between April and June at the lab where they intend to pursue their PhD. This internship period also coincides with the application cycle for PhD scholarships, which usually takes place around May. These internships offer a valuable opportunity for students to become familiar with their prospective supervisor and research topic. I usually begin discussions with interested candidates between October and early December of the preceding year, and make final selections by late December.
+  # The first step is highlighted in the accent colour.
+  timeline:
+    - when: October – early December
+      what: first discussions with candidates
+    - when: Late December - early January
+      what: Final decision
+    - when: April – June/July
+      what: master's internship (*stage de master*)
+    - when: May
+      what: PhD scholarship applications
+    - when: September
+      what: PhD starts
+
+postdocs:
+  title: Prospective postdocs
+  text: |
+    If you want to join my group as a postdoc, there are different opportunities to keep an eye on:
+  routes:
+    - name: Laplace Postdoctoral Chair in Data Science
+      url: https://data-ens.github.io/jobs/
+      tag: opens Dec – Jan
+      text: |
+        This is an independent postdoctoral position based at the Centre for Data Science (CSD) at ENS. Applications open annually around December/January. Candidates must be endorsed by a CSD member they'd like to work with. If you're considering applying with my group, please reach out with your CV and a motivation letter.
+    - name: Marie Skłodowska-Curie postdoctoral fellowship
+      url: https://marie-sklodowska-curie-actions.ec.europa.eu/actions/postdoctoral-fellowships
+      tag: closes Sep – Oct
+      text: |
+        A prestigious European-funded independent postdoc position. Applicants propose a project in collaboration with a host lab. The call typically closes around September/October each year. If you'd like to apply with my group as your host, feel free to [contact me](mailto:bruno.loureiro@di.ens.fr) with your CV and a project outline. I'm happy to provide feedback and support throughout the application process.
+    - name: PRAIRIE Fellow in Artificial Intelligence
+      url: https://prairie-institute.fr/fellow-in-artificial-intelligence-m-f/
+      tag: Typically in May
+      text: |
+        This independent postdoctoral position is funded by [PRAIRIE](https://prairie-institute.fr/). Applicants must choose a host lab affiliated with PRAIRIE. If you're interested in joining the [DATA](https://www.di.ens.fr/data/) team and working with me, please [get in touch](mailto:bruno.loureiro@di.ens.fr) with your CV and a motivation letter.
+    - name: Other opportunities
+      tag: all year
+      text: |
+        Even if no open positions are currently listed, I may occasionally have funding available for postdocs on specific projects. If you have a strong background in high-dimensional probability or statistical physics and are interested in working with my group, feel free to [contact me](mailto:bruno.loureiro@di.ens.fr) with your CV to inquire about potential openings.

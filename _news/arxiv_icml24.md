@@ -1,5 +1,4 @@
 ---
-layout: post
 date: 2024-05-24 11:00:00-0400
 inline: true
 ---

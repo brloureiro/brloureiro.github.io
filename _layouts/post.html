@@ -1,0 +1,46 @@
+---
+layout: default
+---
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 220 | plus: 1 -%}
+{%- assign surname = site.author.name | split: " " | last | downcase -%}
+{%- assign firstword = page.title | split: " " | first | downcase | slugify -%}
+<article class="post">
+  <header class="page-head post-head">
+    <p class="kicker"><a href="{{ '/blog/' | relative_url }}" style="text-decoration: none">{{ site.blog.title }}</a> · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time> · {{ minutes }} min read</p>
+    <h1>{{ page.title }}</h1>
+    {%- if page.subtitle %}<p class="post-subtitle">{{ page.subtitle }}</p>{% endif %}
+    <div class="double-rule" aria-hidden="true"></div>
+    {%- if page.tags.size > 0 %}
+    <p class="post-tags">{% for t in page.tags %}<span>{{ t }}</span>{% endfor %}</p>
+    {%- endif %}
+  </header>
+
+  <div class="page-body prose post-body">
+{{ content }}
+  </div>
+
+  <footer class="post-foot">
+    <details class="cite-box">
+      <summary>Cite this note</summary>
+      <pre>@misc{ {{- surname }}{{ page.date | date: "%Y" }}{{ firstword }},
+  author       = { {{- site.author.name -}} },
+  title        = { {{- page.title -}} },
+  year         = { {{- page.date | date: "%Y" -}} },
+  month        = { {{- page.date | date: "%b" | downcase -}} },
+  howpublished = {\url{ {{- page.url | absolute_url -}} }},
+  note         = {Blog post}
+}</pre>
+    </details>
+    {%- if site.blog.license != blank %}
+    <p class="soft" style="font-size: 15px; margin: 18px 0 0">Text and figures are licensed {{ site.blog.license }} unless noted otherwise.</p>
+    {%- endif %}
+
+    <nav class="post-nav" aria-label="More notes">
+      {%- if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span class="sc">Previous</span>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+      {%- if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><span class="sc">Next</span>{{ page.next.title }}</a>{% endif %}
+    </nav>
+  </footer>
+
+  {% include comments.html %}
+</article>

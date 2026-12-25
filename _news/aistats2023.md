@@ -1,5 +1,4 @@
 ---
-layout: post
 date: 2023-01-19 11:00:00-0400
 inline: true
 ---
