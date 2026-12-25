@@ -12,7 +12,8 @@
 set -euo pipefail
 SITE="${1:-_site}"
 WIKI="$SITE/wiki"
-HERE="$(cd "$(dirname "$0")" && pwd)"
+# The page that asks for the passphrase comes with the wiki.
+FORM="$(cd "$(dirname "$0")/../.." && pwd)/_wiki/_style/password.html"
 
 drop_wiki() {
   echo "::error::$1 The wiki was left out of this build."
@@ -28,6 +29,8 @@ fi
 [ -n "${WIKI_PASSWORD:-}" ] || drop_wiki "The WIKI_PASSWORD secret is not set."
 [[ "${WIKI_SALT:-}" =~ ^[0-9a-f]{32}$ ]] || drop_wiki "The WIKI_SALT secret must be 32 lowercase hexadecimal characters."
 
+[ -f "$FORM" ] || drop_wiki "The passphrase page _style/password.html is missing from the wiki."
+
 # Only pages and plain images/PDFs may live under /wiki/; pages get encrypted,
 # images and PDFs do not (they are reachable only by their exact address).
 unexpected="$(find "$WIKI" -type f ! \( -iname '*.html' -o -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \
@@ -38,14 +41,14 @@ unexpected="$(find "$WIKI" -type f ! \( -iname '*.html' -o -iname '*.png' -o -in
 cd "$SITE"
 STATICRYPT_PASSWORD="$WIKI_PASSWORD" npx --yes staticrypt@3.5.4 wiki -r -d . \
   --config false --salt "$WIKI_SALT" --remember 60 --short \
-  -t "$HERE/password.html" \
+  -t "$FORM" \
   --template-title "Group wiki" \
   --template-instructions "These pages are for members of the group. Enter the passphrase you were given; tick the box to stay unlocked on this device." \
   --template-placeholder "Passphrase" \
   --template-button "Open" \
   --template-remember "Remember me on this device for 60 days" \
   --template-error "That passphrase is not right." \
-  --template-color-primary "#b509ac" \
+  --template-color-primary "#9a3a22" \
   --template-color-secondary "#ffffff" > /dev/null
 
 cd - > /dev/null
