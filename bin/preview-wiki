@@ -4,56 +4,28 @@
 #   bin/preview-wiki 4001     uses another port
 # Stop it with Ctrl-C. Edits show up after a few seconds, once you reload.
 #
-# The wiki pages are read from ../group-wiki (or from $WIKI_DIR). Everything is
-# built in a temporary folder, so no wiki page ever enters this public repository.
+# The wiki is read from ../group-wiki (or from $WIKI_DIR). Everything is built in
+# a temporary folder, so no wiki page ever enters this public repository.
 set -euo pipefail
 
-SITE="$(cd "$(dirname "$0")/.." && pwd)"
-WIKI="${WIKI_DIR:-$SITE/../group-wiki}"
+cd "$(dirname "$0")/.."
+export WIKI_DIR="${WIKI_DIR:-$PWD/../group-wiki}"
 PORT="${1:-4000}"
-[ -f "$WIKI/index.md" ] || { echo "No wiki found in $WIKI" >&2; exit 1; }
-WIKI="$(cd "$WIKI" && pwd)"
+[ -f "$WIKI_DIR/index.md" ] || { echo "No wiki found in $WIKI_DIR" >&2; exit 1; }
 
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/wiki-preview.XXXXXX")"
-WATCHER=""
-cleanup() {
-  [ -z "$WATCHER" ] || kill "$WATCHER" 2>/dev/null || true
-  rm -rf "$TMP"
-}
-trap cleanup EXIT
+trap 'rm -rf "$TMP"' EXIT
 trap 'exit 130' INT TERM
-
-mkdir "$TMP/src" "$TMP/bin"
-for path in "$SITE"/* "$SITE"/.[!.]*; do
-  name="$(basename "$path")"
-  case "$name" in
-    .git | _site | _wiki | .jekyll-cache | .tweet-cache | .bundle | node_modules | .DS_Store | '*' | '.[!.]*') ;;
-    Gemfile | Gemfile.lock) cp "$path" "$TMP/src/$name" ;;
-    *) ln -s "$path" "$TMP/src/$name" ;;
-  esac
-done
-ln -s "$WIKI" "$TMP/src/_wiki"
 
 # The website has a Jupyter page. Without Jupyter, show a placeholder there.
 if ! command -v jupyter > /dev/null; then
+  mkdir "$TMP/bin"
   printf '#!/bin/sh\necho "<html><body>Notebook not shown in this preview.</body></html>"\n' > "$TMP/bin/jupyter"
   chmod +x "$TMP/bin/jupyter"
+  PATH="$TMP/bin:$PATH"
 fi
 [ ! -d /usr/local/opt/ruby@2.7/bin ] || PATH="/usr/local/opt/ruby@2.7/bin:$PATH"
-export PATH="$TMP/bin:$PATH" LANG=en_US.UTF-8 LC_ALL="${LC_ALL:-en_US.UTF-8}"
-
-# Jekyll does not notice changes behind links, so tell it about them.
-touch "$TMP/stamp"
-(
-  while sleep 2; do
-    if [ -n "$(find "$WIKI" "$SITE"/_[!s]* "$SITE/_sass" "$SITE/assets/css" -name .git -prune -o -type f -newer "$TMP/stamp" -print 2> /dev/null | head -1)" ]; then
-      touch "$TMP/stamp"
-      date > "$TMP/src/refresh.txt"
-    fi
-  done
-) &
-WATCHER=$!
+export PATH LANG=en_US.UTF-8 LC_ALL="${LC_ALL:-en_US.UTF-8}"
 
 echo "Starting. When it says 'Server running', open http://127.0.0.1:$PORT/wiki/"
-cd "$TMP/src"
-bundle exec jekyll serve --config _config.yml,_config.preview.yml -d "$TMP/out" --host 127.0.0.1 --port "$PORT" --watch
+bundle exec jekyll serve --config _config.yml,_config.preview.yml -d "$TMP/out" --host 127.0.0.1 --port "$PORT"

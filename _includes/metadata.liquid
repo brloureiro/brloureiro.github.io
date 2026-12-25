@@ -24,9 +24,6 @@
   {% else %}
     {% capture title %}{{ site.title }}{% endcapture %}
   {% endif %}
-  {% if page.collection == 'wiki' %}
-    {% assign title = site.group_wiki.title %}
-  {% endif %}
   {% if page.url == '/blog/index.html' %}
     {{ page.title }} | {{ title }}
   {% elsif page.title != 'blank' and page.url != '/' %}

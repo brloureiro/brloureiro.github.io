@@ -175,25 +175,16 @@ collections:
   projects:
     output: true
     permalink: /projects/:path/
-  wiki: # members-only pages, see "Group wiki" below
-    output: true
-    permalink: /wiki/:path/
 
 # -----------------------------------------------------------------------------
 # Group wiki (members only)
 # -----------------------------------------------------------------------------
-# The pages live in a separate PRIVATE repository and are encrypted with a
-# shared passphrase when the website is built (.github/workflows/deploy.yml).
+# The wiki lives in a separate PRIVATE repository, with its own look. It is added
+# by _plugins/group_wiki.rb and encrypted with a shared passphrase when the
+# website is published (.github/workflows/deploy.yml).
 
 group_wiki:
   enabled: true # shows "wiki" in the menu
-  title: Group wiki
-  sections: # order of the side menu; each page declares its `section`
-    - Getting started
-    - Research practice
-    - Supervision
-    - Practicalities
-    - Life at ENS
 
 announcements:
   enabled: true
@@ -229,9 +220,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
-  - _wiki/README.md
-  - _wiki/LICENSE
-  - _wiki/**/*.key # Keynote sources of the maps: never published
+  - _wiki
 
 keep_files:
   - CNAME
@@ -260,12 +249,6 @@ defaults:
   - scope:
       path: "assets"
     values:
-      sitemap: false
-  - scope:
-      path: ""
-      type: wiki
-    values:
-      layout: wiki
       sitemap: false
 
 sass:
