@@ -109,6 +109,14 @@
               {% endif %}
             {% endif %}
           {% endfor %}
+          {% if site.group_wiki.enabled %}
+            <!-- Group wiki (members only) -->
+            <li class="nav-item">
+              <a class="nav-link" href="{{ '/wiki/' | relative_url }}" title="Private: group members only">
+                {{- 'wiki' }} <i class="fa-solid fa-lock fa-xs" aria-hidden="true"></i>
+              </a>
+            </li>
+          {% endif %}
           {% if site.enable_darkmode %}
             <!-- Toogle theme mode -->
             <li class="toggle-container">

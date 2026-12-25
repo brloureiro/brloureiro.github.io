@@ -1,0 +1,7 @@
+# Levels of LLM assistance, shown in the heading of each wiki page (`llm: L2`).
+# Keep the names in step with the wiki's "LLMs declaration chart" page.
+L0: no usage
+L1: light usage
+L2: co-construction
+L3: partial delegation
+L4: full delegation

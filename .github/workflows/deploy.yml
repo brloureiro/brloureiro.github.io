@@ -9,7 +9,17 @@ on:
     branches:
       - master
       - main
+  schedule:
+    - cron: "17 4 * * *" # nightly, to publish new edits to the private wiki
   workflow_dispatch:
+
+# Group wiki: needs three repository secrets.
+#   WIKI_REPO_TOKEN  read-only token for the private wiki repository
+#   WIKI_PASSWORD    the passphrase given to group members
+#   WIKI_SALT        32 hex characters, from `openssl rand -hex 16`
+# Without them the website is published as usual, without the wiki.
+env:
+  WIKI_REPO: brloureiro/group-wiki # the private repository holding the wiki pages
 
 permissions:
   contents: write
@@ -18,9 +28,26 @@ jobs:
   deploy:
     # available images: https://github.com/actions/runner-images#available-images
     runs-on: ubuntu-latest
+    env:
+      WIKI_TOKEN: ${{ secrets.WIKI_REPO_TOKEN }}
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v7
+
+      - name: Make sure no wiki page was committed to this public repository
+        run: |
+          if [ -n "$(git ls-files _wiki)" ]; then
+            echo "::error::Files under _wiki/ are committed to this PUBLIC repository. Remove them with 'git rm -r --cached _wiki': wiki pages belong in the private repository."
+            exit 1
+          fi
+
+      - name: Fetch the private wiki
+        if: env.WIKI_TOKEN != '' && github.event_name != 'pull_request'
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.WIKI_REPO }}
+          token: ${{ secrets.WIKI_REPO_TOKEN }}
+          path: _wiki
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
@@ -47,6 +74,12 @@ jobs:
           export JEKYLL_ENV=production
           bundle exec jekyll build
           purgecss -c purgecss.config.js
+
+      - name: Encrypt the wiki 🔒
+        run: bash .github/staticrypt/encrypt-wiki.sh _site
+        env:
+          WIKI_PASSWORD: ${{ secrets.WIKI_PASSWORD }}
+          WIKI_SALT: ${{ secrets.WIKI_SALT }}
 
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'

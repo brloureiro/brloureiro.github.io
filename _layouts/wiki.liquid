@@ -1,0 +1,108 @@
+---
+layout: default
+---
+{%- comment -%}
+  A page of the members-only group wiki (the "Handbook" design). Front matter:
+    title, section (one of group_wiki.sections in _config.yml), order (number),
+    authors (list), updated (date of the last change to the content),
+    llm (level of LLM assistance, L0 to L4; names in _data/llm_levels.yml)
+  Styles: _sass/_wiki.scss.
+{%- endcomment -%}
+{%- assign wiki_pages = site.wiki | sort: 'order' -%}
+{%- comment -%} All pages in menu order, for the previous and next links. {%- endcomment -%}
+{%- assign flat = site.wiki | where: 'url', '/wiki/' -%}
+{%- for section in site.group_wiki.sections -%}
+  {%- assign in_section = wiki_pages | where: 'section', section -%}
+  {%- assign flat = flat | concat: in_section -%}
+{%- endfor -%}
+{%- assign unsorted = wiki_pages | where_exp: 'p', 'p.section == nil' | where_exp: 'p', "p.url != '/wiki/'" -%}
+{%- assign flat = flat | concat: unsorted -%}
+{%- assign body = content | replace: '<img ', '<img data-zoomable ' -%}
+{%- assign headings = body | split: '<h2 id="' -%}
+<div class="wiki">
+  <aside class="wiki-side">
+    <div class="wiki-side-head">
+      <a class="wiki-side-title" href="{{ '/wiki/' | relative_url }}">{{ site.group_wiki.title }}</a>
+      <button
+        class="wiki-side-toggle collapsed"
+        type="button"
+        data-toggle="collapse"
+        data-target="#wiki-menu"
+        aria-controls="wiki-menu"
+        aria-expanded="false"
+      >
+        {{ site.group_wiki.title }}: all pages
+      </button>
+      {%- if site.enable_darkmode %}
+        <button id="light-toggle" type="button" title="Change theme" aria-label="Change theme">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+        </button>
+      {%- endif %}
+    </div>
+    <nav id="wiki-menu" class="collapse" aria-label="Wiki pages">
+      <a href="{{ '/wiki/' | relative_url }}"{% if page.url == '/wiki/' %} aria-current="page"{% endif %}>Welcome</a>
+      {%- for section in site.group_wiki.sections -%}
+        {%- assign in_section = wiki_pages | where: 'section', section -%}
+        {%- if in_section.size > 0 %}
+          <p class="wiki-side-section">{{ section }}</p>
+          {%- for p in in_section %}
+            <a href="{{ p.url | relative_url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.title }}</a>
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if unsorted.size > 0 %}
+        <p class="wiki-side-section">Other</p>
+        {%- for p in unsorted %}
+          <a href="{{ p.url | relative_url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.title }}</a>
+        {%- endfor -%}
+      {%- endif %}
+    </nav>
+  </aside>
+
+  <article class="wiki-main">
+    <header>
+      <h1>{{ page.title }}</h1>
+      {%- assign authors = page.authors | join: ', ' -%}
+      {%- assign level = site.data.llm_levels[page.llm] %}
+      <ul class="wiki-meta">
+        <li>{% if authors contains ',' %}Authors{% else %}Author{% endif %}: {{ authors | default: 'not given' }}</li>
+        <li>
+          Last update:
+          {% if page.updated %}<time datetime="{{ page.updated | date: '%Y-%m-%d' }}">{{ page.updated | date: '%-d %B %Y' }}</time>{% else %}not given{% endif %}
+        </li>
+        <li>
+          LLM declaration:
+          <a href="{{ '/wiki/research-practice/llm-declaration/' | relative_url }}">{% if level %}{{ page.llm }}, {{ level }}{% else %}not given{% endif %}</a>
+        </li>
+      </ul>
+    </header>
+    <div class="wiki-body">
+{{ body }}
+    </div>
+    {%- if page.url != '/wiki/' -%}
+      {%- for p in flat -%}
+        {%- if p.url == page.url -%}
+          {%- assign before = forloop.index0 | minus: 1 -%}
+          {%- assign after = forloop.index0 | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor %}
+      <nav class="wiki-turn" aria-label="Previous and next page">
+        <span>{% if before and before >= 0 %}<a href="{{ flat[before].url | relative_url }}">← {{ flat[before].title }}</a>{% endif %}</span>
+        <span>{% if after and after < flat.size %}<a href="{{ flat[after].url | relative_url }}">{{ flat[after].title }} →</a>{% endif %}</span>
+      </nav>
+    {%- endif %}
+  </article>
+
+  {%- if page.url != '/wiki/' and headings.size > 2 %}
+    <nav class="wiki-toc" aria-label="On this page">
+      <p>On this page</p>
+      {%- for h in headings offset: 1 %}
+        {%- assign id = h | split: '"' | first -%}
+        {%- assign text = h | split: '</h2>' | first | split: '>' -%}
+        {%- assign first_part = text[0] | append: '>' %}
+        <a href="#{{ id }}">{{ h | split: '</h2>' | first | remove_first: first_part | strip_html }}</a>
+      {%- endfor %}
+    </nav>
+  {%- endif %}
+</div>

@@ -1,0 +1,8 @@
+# Local preview with the group wiki switched on, whatever _config.yml says:
+#
+#   bundle exec jekyll serve --config _config.yml,_config.preview.yml
+#
+# The wiki only appears if its pages are in _wiki/ (never committed here).
+
+group_wiki:
+  enabled: true

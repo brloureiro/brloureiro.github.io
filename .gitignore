@@ -9,4 +9,5 @@ _site
 Gemfile.lock
 node_modules/
 vendor
-
+# The group wiki is private: its pages must never be committed to this public repository.
+_wiki

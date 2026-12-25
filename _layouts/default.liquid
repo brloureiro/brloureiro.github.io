@@ -9,9 +9,9 @@
   </head>
 
   <!-- Body -->
-  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
-    <!-- Header -->
-    {% include header.liquid %}
+  <body class="{% if page.collection == 'wiki' %}wiki-page{% else %}{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}{% endif %}">
+    <!-- Header (the group wiki stands on its own: it has neither the header nor the footer of the website) -->
+    {% unless page.collection == 'wiki' %}{% include header.liquid %}{% endunless %}
 
     <!-- Content -->
     <div class="container mt-5">
@@ -41,7 +41,7 @@
     </div>
 
     <!-- Footer -->
-    {% include footer.liquid %}
+    {% unless page.collection == 'wiki' %}{% include footer.liquid %}{% endunless %}
 
     <!-- JavaScripts -->
     {% include scripts/jquery.liquid %}
