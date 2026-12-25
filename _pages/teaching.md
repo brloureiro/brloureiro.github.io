@@ -8,6 +8,7 @@ nav_order: 5
 ---
 
 # **Courses**
+- Winter 2027 - [Mathematics of deep learning](/teaching/iasd2027). M2 IASD. 
 - Fall 2026 - [Statistical Learning II](/teaching/iaso). L3 IASO, Université Paris-Dauphine.
 - Winter 2026 - [Mathematics of deep learning](/teaching/iasd2026). M2 IASD. 
 - Fall 2025 - [Statistical Learning II](/teaching/iaso2025). L3 IASO, Université Paris-Dauphine.
