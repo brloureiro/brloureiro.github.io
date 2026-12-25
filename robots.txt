@@ -1,4 +1,0 @@
-User-agent: *
-Disallow:
-
-Sitemap: https://brloureiro.github.io/sitemap.xml
