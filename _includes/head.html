@@ -34,3 +34,12 @@
 {% include math.html %}
 {%- endif %}
 <style>:root { --accent: {{ site.accent | default: "#9a3a22" }}; }</style>
+{%- if site.google_analytics and site.google_analytics != "" and jekyll.environment == "production" and page.layout != "wiki" %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', '{{ site.google_analytics }}');
+</script>
+{%- endif %}

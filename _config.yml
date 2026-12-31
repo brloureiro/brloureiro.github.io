@@ -56,6 +56,11 @@ footer_links:
   - label: Curriculum vitæ
     url: /assets/pdf/cv.pdf
 
+# --- Visitor statistics (https://analytics.google.com) ------------------------
+# Measurement ID of the Google Analytics property. Empty = no statistics.
+# Only the published site is counted: not local previews, nor the group wiki.
+google_analytics: G-7KENCKL5VM
+
 # =============================================================================
 #  Publications (jekyll-scholar). Add papers to _bibliography/papers.bib.
 # =============================================================================
